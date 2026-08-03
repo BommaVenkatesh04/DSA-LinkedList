@@ -173,7 +173,6 @@ class LinkedList {
 			prev = first;
 		}
 		return dummy.next;
-	
 	}
 }
 
