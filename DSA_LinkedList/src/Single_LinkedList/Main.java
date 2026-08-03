@@ -1,6 +1,5 @@
 package Single_LinkedList;
 
-
 //Implementing Single LinkedList
 class Node {
 	int data;
@@ -22,7 +21,7 @@ class LinkedList {
 		head = newNode;
 		size++;
 	}
-
+	
 //	2: Adding the node at Tail
 	void addAtTail(int data) {
 		Node newNode = new Node(data);
@@ -132,22 +131,76 @@ class LinkedList {
 	int getSize() {
 		return size;
 	}
+	
+	/* 
+	 * 10: Implementing  reversing a Single LinkedList
+	 * 
+	 * INPUT FORMAT  	A -> B -> C -> D
+	 * OUTPUT FORMAT 	D -> C -> B -> A
+	 * 
+	 * */
+	static Node reverseList(Node head) { 
+		Node prev, current;
+		prev = null;
+		current = head;
+		while (current != null) {
+			Node nextNode = current.next;
+			current.next = prev;
+			prev = current;
+			current = nextNode;
+		} 
+		return prev;
+	}
 
+	/* 11: Implementing Swap Node Pairs in Single LinkedList 
+	 * 
+	 * INPUT FORMAT		A -> B -> C -> D
+	 * OUTPUT FORMAT	B -> A -> D -> C
+	 * 
+	 * */
+//	Main Logic for swapping nodes
+	static Node swapPairs(Node head) {
+		Node dummy = new Node(0);
+		dummy.next = head;
+		Node prev,first,second;
+		prev = dummy;
+		while(prev.next != null && prev.next.next != null) {
+			first = prev.next;
+			second = first.next;
+			first.next = second.next;
+			second.next = first;
+			prev.next = second;
+			prev = first;
+		}
+		return dummy.next;
+	
+	}
 }
 
 public class Main {
 	public static void main(String[] args) {
-		LinkedList l = new LinkedList();
-		l.addAtTail(20);
-		l.addAtHead(10);
-		l.addAtTail(30);
-		l.addAtTail(40);
-		l.printList();
-		System.out.println(l.getSize());
-		l.addAtIndex(2, 100);
-		l.printList();
-		l.deleteAtIndex(2);
-		l.printList();
-		System.out.println(l.get(3));
+		LinkedList list = new LinkedList();
+		list.addAtTail(20);
+		list.addAtHead(10);
+		list.addAtTail(30);
+		list.addAtTail(40);
+		list.addAtTail(50);
+		list.printList();
+		System.out.println(list.getSize());
+		list.addAtIndex(2, 100);
+		list.printList();
+		list.deleteAtIndex(2);
+		list.printList();
+		System.out.println(list.get(3));
+		
+		list.head = LinkedList.reverseList(list.head);
+		list.printList();
+		list.head = LinkedList.reverseList(list.head);
+		list.printList();
+		
+		list.head = LinkedList.swapPairs(list.head);
+		list.printList();
+		list.head = LinkedList.swapPairs(list.head);
+		list.printList();
 	}
 }
